@@ -1,0 +1,66 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/jinja
+- Local repo: /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_claude-sonnet-4.6__a93b0wf/repo  (read & edit files here)
+- Docker container: bugbash-3e7b9689  (test here, repo mounted at /repo)
+
+## Problem Statement
+## lipsum() text output lost paragraph spacing after recent update
+
+Hi, I just updated Jinja2 to the latest version and noticed that the `lipsum()` function in my templates is producing different output than before when I use it in plain text mode.
+
+Previously when I rendered lorem ipsum text without HTML (using `{{ lipsum(3, html=false) }}`), the paragraphs would be separated by a blank line — like you'd expect in normal text formatting. Now after the update, all the paragraphs are smushed together with just a single line break between them. It makes the generated text really hard to read and it's breaking my documentation pipeline because I have downstream tools that split on blank lines to count sections.
+
+Basically the output used to look like:
+
+```
+First paragraph text here.
+
+Second paragraph text here.
+
+Third paragraph text here.
+```
+
+But now it looks like:
+
+```
+First paragraph text here.
+Second paragraph text here.
+Third paragraph text here.
+```
+
+The HTML mode seems fine — the `<p>` tags are still there. It's only the plain text output that changed.
+
+I'm on Python 3.12, Ubuntu 22.04. I'm not sure if maybe something changed in the text wrapping or newline handling? Or maybe there was some config change that affected the default newline behavior? I haven't changed any of my environment settings.
+
+This is pretty disruptive since I rely on the plain text lipsum for generating test fixtures and the spacing is important for my parsing logic. Would appreciate if this could be looked into.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-3e7b9689 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_claude-sonnet-4.6__a93b0wf/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-3e7b9689 bash -c "cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_claude-sonnet-4.6__a93b0wf/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_claude-sonnet-4.6__a93b0wf/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-3e7b9689 bash -c "cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_claude-sonnet-4.6__a93b0wf/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
