@@ -1,0 +1,1000 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `4007856b-7cd5-45f6-a536-3c2238bfb6c7`  
+> - **Started:** 4/20/2026, 7:05:52 AM  
+> - **Duration:** 1m 0s  
+> - **Exported:** 4/20/2026, 7:06:52 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_6db5bf3e.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and scanning the repo so I can execute it end-to-end without guessing.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_6db5bf3e.txt.**
+
+/tmp/prompt_6db5bf3e.txt
+
+<details>
+<summary>67 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo  (read & edit files here)
+8. - Docker container: bugbash-b08e03c8  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## lipsum() text output lost paragraph spacing after recent update
+12. 
+13. Hi, I just updated Jinja2 to the latest version and noticed that the `lipsum()` function in my templates is producing different output than before when I use it in plain text mode.
+14. 
+15. Previously when I rendered lorem ipsum text without HTML (using `{{ lipsum(3, html=false) }}`), the paragraphs would be separated by a blank line — like you'd expect in normal text formatting. Now after the update, all the paragraphs are smushed together with just a single line break between them. It makes the generated text really hard to read and it's breaking my documentation pipeline because I have downstream tools that split on blank lines to count sections.
+16. 
+17. Basically the output used to look like:
+18. 
+19. ```
+20. First paragraph text here.
+21. 
+22. Second paragraph text here.
+23. 
+24. Third paragraph text here.
+25. ```
+26. 
+27. But now it looks like:
+28. 
+29. ```
+30. First paragraph text here.
+31. Second paragraph text here.
+32. Third paragraph text here.
+33. ```
+34. 
+35. The HTML mode seems fine — the `<p>` tags are still there. It's only the plain text output that changed.
+36. 
+37. I'm on Python 3.12, Ubuntu 22.04. I'm not sure if maybe something changed in the text wrapping or newline handling? Or maybe there was some config change that affected the default newline behavior? I haven't changed any of my environment settings.
+38. 
+39. This is pretty disruptive since I rely on the plain text lipsum for generating test fixtures and the spacing is important for my parsing logic. Would appreciate if this could be looked into.
+40. 
+41. ## Setup (if needed)
+42. ```bash
+43. docker exec bugbash-b08e03c8 bash -c "cd /repo && pip install -e ."
+44. ```
+45. 
+46. ## Testing
+47. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo are immediately visible
+48. in the container. No sync step is needed.
+49. ```bash
+50. docker exec bugbash-b08e03c8 bash -c "cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs"
+51. ```
+52. 
+53. ## Workflow
+54. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo.
+55.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+56. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+57. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo.
+58. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+59.    docker exec bugbash-b08e03c8 bash -c "cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs"
+60. 5. **Iterate** until all tests pass.
+61. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo && git diff` to output the final patch.
+62. 
+63. IMPORTANT:
+64. - Only modify files necessary to fix the bug.
+65. - Do NOT refactor or change unrelated code.
+66. - Ensure ALL existing tests still pass.
+67.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo.**
+
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo
+
+<details>
+<summary>20 lines</summary>
+
+```
+.devcontainer
+.editorconfig
+.git
+.github
+.gitignore
+.pre-commit-config.yaml
+.pytest_cache
+.readthedocs.yaml
+CHANGES.rst
+LICENSE.txt
+README.md
+case_metadata.json
+docs
+examples
+final_prompt.txt
+pyproject.toml
+scripts
+src
+tests
+uv.lock
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### 💬 Copilot
+
+I found the issue brief; now I’m tracing `lipsum()` in the source to pinpoint where plain-text paragraph joining changed.
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "lipsum|LoremIpsum|generate_lorem|paragraph",
+  "path": "/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>15 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py:353:def generate_lorem_ipsum(
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py:363:    predefined paragraph style preset (``"short"``, ``"medium"``, or
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py:392:        # each paragraph contains out of 20 to 100 words.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py:414:        # ensure that the paragraph ends with a dot.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/defaults.py:6:from .utils import generate_lorem_ipsum
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/defaults.py:32:    "lipsum": generate_lorem_ipsum,
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/defaults.py:48:    "lipsum.style": None,
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:1:#: list of lorem ipsum words used by the lipsum() helper function
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:22:#: HTML tag used to wrap lorem ipsum paragraphs in HTML mode.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:25:#: Separator used between paragraphs in plain text mode.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:28:#: Separator used between paragraphs in HTML mode.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:31:#: Predefined paragraph style presets for lorem ipsum generation.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/filters.py:927:    as paragraphs to be wrapped separately.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/filters.py:939:        Existing newlines are treated as paragraphs wrapped separately.
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/filters.py:955:    # wrap each paragraph individually.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py.**
+
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. import enum
+2. import json
+3. import os
+4. import re
+5. import typing as t
+6. from collections import abc
+7. from collections import deque
+8. from random import choice
+9. from random import randrange
+10. from threading import Lock
+11. from types import CodeType
+12. from urllib.parse import quote_from_bytes
+13. 
+14. import markupsafe
+15. 
+16. if t.TYPE_CHECKING:
+17.     import typing_extensions as te
+18. 
+19. F = t.TypeVar("F", bound=t.Callable[..., t.Any])
+20. 
+21. 
+22. class _MissingType:
+23.     def __repr__(self) -> str:
+24.         return "missing"
+25. 
+26.     def __reduce__(self) -> str:
+27.         return "missing"
+28. 
+29. 
+30. missing: t.Any = _MissingType()
+31. """Special singleton representing missing values for the runtime."""
+32. 
+33. internal_code: t.MutableSet[CodeType] = set()
+34. 
+35. concat = "".join
+36. 
+37. 
+38. def pass_context(f: F) -> F:
+39.     """Pass the :class:`~jinja2.runtime.Context` as the first argument
+40.     to the decorated function when called while rendering a template.
+41. 
+42.     Can be used on functions, filters, and tests.
+43. 
+44.     If only ``Context.eval_context`` is needed, use
+45.     :func:`pass_eval_context`. If only ``Context.environment`` is
+46.     needed, use :func:`pass_environment`.
+47. 
+48.     .. versionadded:: 3.0.0
+49.         Replaces ``contextfunction`` and ``contextfilter``.
+50.     """
+51.     f.jinja_pass_arg = _PassArg.context  # type: ignore
+52.     return f
+53. 
+54. 
+55. def pass_eval_context(f: F) -> F:
+56.     """Pass the :class:`~jinja2.nodes.EvalContext` as the first argument
+57.     to the decorated function when called while rendering a template.
+58.     See :ref:`eval-context`.
+59. 
+60.     Can be used on functions, filters, and tests.
+61. 
+62.     If only ``EvalContext.environment`` is needed, use
+63.     :func:`pass_environment`.
+64. 
+65.     .. versionadded:: 3.0.0
+66.         Replaces ``evalcontextfunction`` and ``evalcontextfilter``.
+67.     """
+68.     f.jinja_pass_arg = _PassArg.eval_context  # type: ignore
+69.     return f
+70. 
+71. 
+72. def pass_environment(f: F) -> F:
+73.     """Pass the :class:`~jinja2.Environment` as the first argument to
+74.     the decorated function when called while rendering a template.
+75. 
+76.     Can be used on functions, filters, and tests.
+77. 
+78.     .. versionadded:: 3.0.0
+79.         Replaces ``environmentfunction`` and ``environmentfilter``.
+80.     """
+81.     f.jinja_pass_arg = _PassArg.environment  # type: ignore
+82.     return f
+83. 
+84. 
+85. class _PassArg(enum.Enum):
+86.     context = enum.auto()
+87.     eval_context = enum.auto()
+88.     environment = enum.auto()
+89. 
+90.     @classmethod
+91.     def from_obj(cls, obj: F) -> t.Optional["_PassArg"]:
+92.         if hasattr(obj, "jinja_pass_arg"):
+93.             return obj.jinja_pass_arg  # type: ignore
+94. 
+95.         return None
+96. 
+97. 
+98. def internalcode(f: F) -> F:
+99.     """Marks the function as internally used"""
+100.     internal_code.add(f.__code__)
+101.     return f
+102. 
+103. 
+104. def is_undefined(obj: t.Any) -> bool:
+105.     """Check if the object passed is undefined.  This does nothing more than
+106.     performing an instance check against :class:`Undefined` but looks nicer.
+107.     This can be used for custom filters or tests that want to react to
+108.     undefined variables.  For example a custom default filter can look like
+109.     this::
+110. 
+111.         def default(var, default=''):
+112.             if is_undefined(var):
+113.                 return default
+114.             return var
+115.     """
+116.     from .runtime import Undefined
+117. 
+118.     return isinstance(obj, Undefined)
+119. 
+120. 
+121. def consume(iterable: t.Iterable[t.Any]) -> None:
+122.     """Consumes an iterable without doing anything with it."""
+123.     for _ in iterable:
+124.         pass
+125. 
+126. 
+127. def clear_caches() -> None:
+128.     """Jinja keeps internal caches for environments and lexers.  These are
+129.     used so that Jinja doesn't have to recreate environments and lexers all
+130.     the time.  Normally you don't have to care about that but if you are
+131.     measuring memory consumption you may want to clean the caches.
+132.     """
+133.     from .environment import get_spontaneous_environment
+134.     from .lexer import _lexer_cache
+135. 
+136.     get_spontaneous_environment.cache_clear()
+137.     _lexer_cache.clear()
+138. 
+139. 
+140. def import_string(import_name: str, silent: bool = False) -> t.Any:
+141.     """Imports an object based on a string.  This is useful if you want to
+142.     use import paths as endpoints or something similar.  An import path can
+143.     be specified either in dotted notation (``xml.sax.saxutils.escape``)
+144.     or with a colon as object delimiter (``xml.sax.saxutils:escape``).
+145. 
+146.     If the `silent` is True the return value will be `None` if the import
+147.     fails.
+148. 
+149.     :return: imported object
+150.     """
+151.     try:
+152.         if ":" in import_name:
+153.             module, obj = import_name.split(":", 1)
+154.         elif "." in import_name:
+155.             module, _, obj = import_name.rpartition(".")
+156.         else:
+157.             return __import__(import_name)
+158.         return getattr(__import__(module, None, None, [obj]), obj)
+159.     except (ImportError, AttributeError):
+160.         if not silent:
+161.             raise
+162. 
+163. 
+164. def open_if_exists(filename: str, mode: str = "rb") -> t.IO[t.Any] | None:
+165.     """Returns a file descriptor for the filename if that file exists,
+166.     otherwise ``None``.
+167.     """
+168.     if not os.path.isfile(filename):
+169.         return None
+170. 
+171.     return open(filename, mode)
+172. 
+173. 
+174. def object_type_repr(obj: t.Any) -> str:
+175.     """Returns the name of the object's type.  For some recognized
+176.     singletons the name of the object is returned instead. (For
+177.     example for `None` and `Ellipsis`).
+178.     """
+179.     if obj is None:
+180.         return "None"
+181.     elif obj is Ellipsis:
+182.         return "Ellipsis"
+183. 
+184.     cls = type(obj)
+185. 
+186.     if cls.__module__ == "builtins":
+187.         return f"{cls.__name__} object"
+188. 
+189.     return f"{cls.__module__}.{cls.__name__} object"
+190. 
+191. 
+192. def pformat(obj: t.Any) -> str:
+193.     """Format an object using :func:`pprint.pformat`."""
+194.     from pprint import pformat
+195. 
+196.     return pformat(obj)
+197. 
+198. 
+199. _http_re = re.compile(
+200.     r"""
+201.     ^
+202.     (
+203.         (https?://|www\.)  # scheme or www
+204.         (([\w%-]+\.)+)?  # subdomain
+205.         (
+206.             [a-z]{2,63}  # basic tld
+207.         |
+208.             xn--[\w%]{2,59}  # idna tld
+209.         )
+210.     |
+211.         ([\w%-]{2,63}\.)+  # basic domain
+212.         (com|net|int|edu|gov|org|info|mil)  # basic tld
+213.     |
+214.         (https?://)  # scheme
+215.         (
+216.             (([\d]{1,3})(\.[\d]{1,3}){3})  # IPv4
+217.         |
+218.             (\[([\da-f]{0,4}:){2}([\da-f]{0,4}:?){1,6}])  # IPv6
+219.         )
+220.     )
+221.     (?::[\d]{1,5})?  # port
+222.     (?:[/?#]\S*)?  # path, query, and fragment
+223.     $
+224.     """,
+225.     re.IGNORECASE | re.VERBOSE,
+226. )
+227. _email_re = re.compile(r"^\S+@\w[\w.-]*\.\w+$")
+228. 
+229. 
+230. def urlize(
+231.     text: str,
+232.     trim_url_limit: int | None = None,
+233.     rel: str | None = None,
+234.     target: str | None = None,
+235.     extra_schemes: t.Iterable[str] | None = None,
+236. ) -> str:
+237.     """Convert URLs in text into clickable links.
+238. 
+239.     This may not recognize links in some situations. Usually, a more
+240.     comprehensive formatter, such as a Markdown library, is a better
+241.     choice.
+242. 
+243.     Works on ``http://``, ``https://``, ``www.``, ``mailto:``, and email
+244.     addresses. Links with trailing punctuation (periods, commas, closing
+245.     parentheses) and leading punctuation (opening parentheses) are
+246.     recognized excluding the punctuation. Email addresses that include
+247.     header fields are not recognized (for example,
+248.     ``mailto:address@example.com?cc=copy@example.com``).
+249. 
+250.     :param text: Original text containing URLs to link.
+251.     :param trim_url_limit: Shorten displayed URL values to this length.
+252.     :param target: Add the ``target`` attribute to links.
+253.     :param rel: Add the ``rel`` attribute to links.
+254.     :param extra_schemes: Recognize URLs that start with these schemes
+255.         in addition to the default behavior.
+256. 
+257.     .. versionchanged:: 3.0
+258.         The ``extra_schemes`` parameter was added.
+259. 
+260.     .. versionchanged:: 3.0
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `bash`
+
+**Run targeted lipsum test in container**
+
+$ docker exec bugbash-b08e03c8 bash -lc 'cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs'
+
+<details>
+<summary>26 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n FAILED
+
+=================================== FAILURES ===================================
+______________________ TestLoremIpsum.test_lorem_ipsum_n _______________________
+
+self = <test_utils.TestLoremIpsum object at 0x7c51f59cb7c0>
+
+    def test_lorem_ipsum_n(self):
+        """Test that the n (number of lines) works as expected."""
+        assert generate_lorem_ipsum(n=0, html=False) == ""
+        for n in range(1, 50):
+>           assert generate_lorem_ipsum(n=n, html=False).count("\n") == (n - 1) * 2
+E           AssertionError: assert 1 == ((2 - 1) * 2)
+E            +  where 1 = <built-in method count of str object at 0x5a7a6c614c90>('\n')
+E            +    where <built-in method count of str object at 0x5a7a6c614c90> = 'Platea at vitae sagittis scelerisque ullamcorper a, id pretium netus lorem tincidunt, ligula consequat sociis mus odio, iaculis vivamus sagittis. Est vehicula dictumst hendrerit convallis, velit cubilia nostra aenean habitant, fringilla diam adipiscing duis a at volutpat, mus. Ultrices habitasse eros consectetuer, accumsan fringilla in cursus nibh eu lacus, lobortis vestibulum ligula interdum auctor. Ultrices proin laoreet a adipiscing, dolor phasellus amet tempor dignissim sociis, magnis est venenatis diam, auctor nisl taciti. Quisque consectetuer mus ultrices tellus enim commodo, porta penatibus aptent sapien primis elit.\nTorquent orci maecenas curae accumsan consectetuer, tristique senectus leo vitae cum, et commodo tellus litora tortor consectetuer. Euismod augue tortor egestas vulputate nibh.'.count
+E            +      where 'Platea at vitae sagittis scelerisque ullamcorper a, id pretium netus lorem tincidunt, ligula consequat sociis mus odio, iaculis vivamus sagittis. Est vehicula dictumst hendrerit convallis, velit cubilia nostra aenean habitant, fringilla diam adipiscing duis a at volutpat, mus. Ultrices habitasse eros consectetuer, accumsan fringilla in cursus nibh eu lacus, lobortis vestibulum ligula interdum auctor. Ultrices proin laoreet a adipiscing, dolor phasellus amet tempor dignissim sociis, magnis est venenatis diam, auctor nisl taciti. Quisque consectetuer mus ultrices tellus enim commodo, porta penatibus aptent sapien primis elit.\nTorquent orci maecenas curae accumsan consectetuer, tristique senectus leo vitae cum, et commodo tellus litora tortor consectetuer. Euismod augue tortor egestas vulputate nibh.' = generate_lorem_ipsum(n=2, html=False)
+
+tests/test_utils.py:167: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n - AssertionErr...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.07s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+The failure is exactly the reported regression: plain-text paragraphs are being joined with one newline instead of a blank line. I’m checking the paragraph separator constants and the generator path that uses them.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py.**
+
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py (lines 340-460)
+
+<details>
+<summary>121 lines</summary>
+
+```
+340.         ):
+341.             middle = f'<a href="mailto:{middle}">{middle}</a>'
+342. 
+343.         elif extra_schemes is not None:
+344.             for scheme in extra_schemes:
+345.                 if middle != scheme and middle.startswith(scheme):
+346.                     middle = f'<a href="{middle}"{rel_attr}{target_attr}>{middle}</a>'
+347. 
+348.         words[i] = f"{head}{middle}{tail}"
+349. 
+350.     return "".join(words)
+351. 
+352. 
+353. def generate_lorem_ipsum(
+354.     n: int = 5,
+355.     html: bool = True,
+356.     min: int = 20,
+357.     max: int = 100,
+358.     style: str | None = None,
+359. ) -> str:
+360.     """Generate some lorem ipsum for the template.
+361. 
+362.     If *style* is given, it overrides *min* and *max* with values from a
+363.     predefined paragraph style preset (``"short"``, ``"medium"``, or
+364.     ``"long"``).
+365.     """
+366.     from .constants import LOREM_IPSUM_HTML_SEPARATOR
+367.     from .constants import LOREM_IPSUM_HTML_TAG
+368.     from .constants import LOREM_IPSUM_PARAGRAPH_SEPARATOR
+369.     from .constants import LOREM_IPSUM_STYLES
+370.     from .constants import LOREM_IPSUM_WORDS
+371. 
+372.     if style is not None:
+373.         if style not in LOREM_IPSUM_STYLES:
+374.             raise ValueError(
+375.                 f"Unknown lorem ipsum style {style!r}."
+376.                 f" Choose from {', '.join(sorted(LOREM_IPSUM_STYLES))}."
+377.             )
+378.         preset = LOREM_IPSUM_STYLES[style]
+379.         min = preset["min"]
+380.         max = preset["max"]
+381. 
+382.     words = LOREM_IPSUM_WORDS.split()
+383.     result = []
+384. 
+385.     for _ in range(n):
+386.         next_capitalized = True
+387.         last_comma = last_fullstop = 0
+388.         word = None
+389.         last = None
+390.         p = []
+391. 
+392.         # each paragraph contains out of 20 to 100 words.
+393.         for idx, _ in enumerate(range(randrange(min, max))):
+394.             while True:
+395.                 word = choice(words)
+396.                 if word != last:
+397.                     last = word
+398.                     break
+399.             if next_capitalized:
+400.                 word = word.capitalize()
+401.                 next_capitalized = False
+402.             # add commas
+403.             if idx - randrange(3, 8) > last_comma:
+404.                 last_comma = idx
+405.                 last_fullstop += 2
+406.                 word += ","
+407.             # add end of sentences
+408.             if idx - randrange(10, 20) > last_fullstop:
+409.                 last_comma = last_fullstop = idx
+410.                 word += "."
+411.                 next_capitalized = True
+412.             p.append(word)
+413. 
+414.         # ensure that the paragraph ends with a dot.
+415.         p_str = " ".join(p)
+416. 
+417.         if p_str.endswith(","):
+418.             p_str = p_str[:-1] + "."
+419.         elif not p_str.endswith("."):
+420.             p_str += "."
+421. 
+422.         result.append(p_str)
+423. 
+424.     if not html:
+425.         return LOREM_IPSUM_PARAGRAPH_SEPARATOR.join(result)
+426.     return markupsafe.Markup(
+427.         LOREM_IPSUM_HTML_SEPARATOR.join(
+428.             f"<{LOREM_IPSUM_HTML_TAG}>{markupsafe.escape(x)}</{LOREM_IPSUM_HTML_TAG}>"
+429.             for x in result
+430.         )
+431.     )
+432. 
+433. 
+434. def url_quote(obj: t.Any, charset: str = "utf-8", for_qs: bool = False) -> str:
+435.     """Quote a string for use in a URL using the given charset.
+436. 
+437.     :param obj: String or bytes to quote. Other types are converted to
+438.         string then encoded to bytes using the given charset.
+439.     :param charset: Encode text to bytes using this charset.
+440.     :param for_qs: Quote "/" and use "+" for spaces.
+441.     """
+442.     if not isinstance(obj, bytes):
+443.         if not isinstance(obj, str):
+444.             obj = str(obj)
+445. 
+446.         obj = obj.encode(charset)
+447. 
+448.     safe = b"" if for_qs else b"/"
+449.     rv = quote_from_bytes(obj, safe)
+450. 
+451.     if for_qs:
+452.         rv = rv.replace("%20", "+")
+453. 
+454.     return rv
+455. 
+456. 
+457. @abc.MutableMapping.register
+458. class LRUCache:
+459.     """A simple LRU Cache implementation."""
+460.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py.**
+
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py (lines 1-120)
+
+<details>
+<summary>38 lines</summary>
+
+```
+1. #: list of lorem ipsum words used by the lipsum() helper function
+2. LOREM_IPSUM_WORDS = """\
+3. a ac accumsan ad adipiscing aenean aliquam aliquet amet ante aptent arcu at
+4. auctor augue bibendum blandit class commodo condimentum congue consectetuer
+5. consequat conubia convallis cras cubilia cum curabitur curae cursus dapibus
+6. diam dictum dictumst dignissim dis dolor donec dui duis egestas eget eleifend
+7. elementum elit enim erat eros est et etiam eu euismod facilisi facilisis fames
+8. faucibus felis fermentum feugiat fringilla fusce gravida habitant habitasse hac
+9. hendrerit hymenaeos iaculis id imperdiet in inceptos integer interdum ipsum
+10. justo lacinia lacus laoreet lectus leo libero ligula litora lobortis lorem
+11. luctus maecenas magna magnis malesuada massa mattis mauris metus mi molestie
+12. mollis montes morbi mus nam nascetur natoque nec neque netus nibh nisi nisl non
+13. nonummy nostra nulla nullam nunc odio orci ornare parturient pede pellentesque
+14. penatibus per pharetra phasellus placerat platea porta porttitor posuere
+15. potenti praesent pretium primis proin pulvinar purus quam quis quisque rhoncus
+16. ridiculus risus rutrum sagittis sapien scelerisque sed sem semper senectus sit
+17. sociis sociosqu sodales sollicitudin suscipit suspendisse taciti tellus tempor
+18. tempus tincidunt torquent tortor tristique turpis ullamcorper ultrices
+19. ultricies urna ut varius vehicula vel velit venenatis vestibulum vitae vivamus
+20. viverra volutpat vulputate"""
+21. 
+22. #: HTML tag used to wrap lorem ipsum paragraphs in HTML mode.
+23. LOREM_IPSUM_HTML_TAG = "p"
+24. 
+25. #: Separator used between paragraphs in plain text mode.
+26. LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n"
+27. 
+28. #: Separator used between paragraphs in HTML mode.
+29. LOREM_IPSUM_HTML_SEPARATOR = "\n"
+30. 
+31. #: Predefined paragraph style presets for lorem ipsum generation.
+32. #: Each style maps to a dict with ``min`` and ``max`` word counts.
+33. LOREM_IPSUM_STYLES: dict[str, dict[str, int]] = {
+34.     "short": {"min": 10, "max": 30},
+35.     "medium": {"min": 20, "max": 100},
+36.     "long": {"min": 80, "max": 200},
+37. }
+38.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "PLAIN|HTML_PARAGRAPH_SEPARATOR|TEXT_PARAGRAPH_SEPARATOR|paragraph separator|\\\"\\\\n\\\\n\\\"|\\\"\\\\n\\\"",
+  "path": "/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>16 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/utils.py:296:        if middle.endswith((")", ">", ".", ",", "\n", "&gt;")):
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/defaults.py:24:NEWLINE_SEQUENCE: "te.Literal['\\n', '\\r\\n', '\\r']" = "\n"
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/environment.py:140:        "\n",
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:688:        source = "\n".join(lines)
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:739:                            newlines_stripped = text[len(stripped) :].count("\n")
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:750:                            l_pos = text.rfind("\n") + 1
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:769:                                    lineno += value.count("\n")
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:783:                            lineno += data.count("\n") + newlines_stripped
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:818:                    lineno += data.count("\n")
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/lexer.py:820:                line_starting = m.group()[-1:] == "\n"
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/compiler.py:455:                self.stream.write("\n" * self._new_lines)
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:26:LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n"
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py:29:LOREM_IPSUM_HTML_SEPARATOR = "\n"
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/exceptions.py:129:        return "\n".join(lines)
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/debug.py:106:        "\n" * (lineno - 1) + "raise __jinja_exception__", filename, "exec"
+/tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/filters.py:844:    newline = "\n"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+I’ve got the root cause: the plain-text separator constant is `"\n"` even though `lipsum(..., html=False)` is expected to emit blank-line paragraph breaks. I’m making the smallest fix and then rerunning tests in-container.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ cd /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo && git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py\n@@\n-#: Separator used between paragraphs in plain text mode.\n-LOREM_IPSUM_PARAGRAPH_SEPARATOR = \"\\n\"\n+#: Separator used between paragraphs in plain text mode.\n+LOREM_IPSUM_PARAGRAPH_SEPARATOR = \"\\n\\n\"\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo/src/jinja2/constants.py
+```
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### 💬 Copilot
+
+The patch is in; I’m running the focused regression test and the full suite so the fix stays behavior-safe.
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `bash`
+
+**Run targeted lipsum regression test**
+
+$ docker exec bugbash-b08e03c8 bash -lc 'cd /repo && python3 -m pytest tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n -xvs'
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/test_utils.py::TestLoremIpsum::test_lorem_ipsum_n PASSED
+
+============================== 1 passed in 0.14s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run full pytest suite**
+
+$ docker exec bugbash-b08e03c8 bash -lc 'cd /repo && python3 -m pytest'
+
+<details>
+<summary>40 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0
+rootdir: /repo
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.9.0, timeout-2.4.0
+collected 911 items
+
+tests/test_api.py ..................................                     [  3%]
+tests/test_async.py .................................................... [  9%]
+........................                                                 [ 12%]
+tests/test_async_filters.py ............................................ [ 16%]
+.....                                                                    [ 17%]
+tests/test_bytecode_cache.py ...                                         [ 17%]
+tests/test_compile.py ......                                             [ 18%]
+tests/test_core_tags.py ................................................ [ 23%]
+...............                                                          [ 25%]
+tests/test_debug.py .......                                              [ 26%]
+tests/test_ext.py ...................................................    [ 31%]
+tests/test_filters.py .................................................. [ 37%]
+........................................................................ [ 45%]
+..........                                                               [ 46%]
+tests/test_idtracking.py .....                                           [ 46%]
+tests/test_imports.py ...............                                    [ 48%]
+tests/test_inheritance.py ......................                         [ 50%]
+tests/test_lexnparse.py ................................................ [ 56%]
+........................................................................ [ 63%]
+..............................                                           [ 67%]
+tests/test_loader.py ...........................................         [ 72%]
+tests/test_nativetypes.py .............................                  [ 75%]
+tests/test_nodes.py .                                                    [ 75%]
+tests/test_pickle.py .                                                   [ 75%]
+tests/test_regression.py ............................................... [ 80%]
+.......                                                                  [ 81%]
+tests/test_runtime.py ...................                                [ 83%]
+tests/test_security.py .................                                 [ 85%]
+tests/test_tests.py .................................................... [ 90%]
+......................................................                   [ 96%]
+tests/test_utils.py ............................                         [100%]
+
+============================= 911 passed in 2.91s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+The regression is resolved cleanly; I’m grabbing the final diff so the handoff shows the exact patch applied.
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-jinja-lipsum_style_presets-data_handling-e41eedec_gpt-5.4_84prr01p/repo && git --no-pager diff -- src/jinja2/constants.py
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/src/jinja2/constants.py b/src/jinja2/constants.py
+index 68d5c73..53ec758 100644
+--- a/src/jinja2/constants.py
++++ b/src/jinja2/constants.py
+@@ -23,7 +23,7 @@ viverra volutpat vulputate"""
+ LOREM_IPSUM_HTML_TAG = "p"
+ 
+ #: Separator used between paragraphs in plain text mode.
+-LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n"
++LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n\n"
+ 
+ #: Separator used between paragraphs in HTML mode.
+ LOREM_IPSUM_HTML_SEPARATOR = "\n"
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### 💬 Copilot
+
+Fixed the regression by restoring plain-text `lipsum()` paragraph spacing in `src/jinja2/constants.py`: `LOREM_IPSUM_PARAGRAPH_SEPARATOR` is back to `"\n\n"` instead of `"\n"`, so `{{ lipsum(3, html=false) }}` emits blank lines between paragraphs again while HTML mode stays unchanged.
+
+```diff
+diff --git a/src/jinja2/constants.py b/src/jinja2/constants.py
+index 68d5c73..53ec758 100644
+--- a/src/jinja2/constants.py
++++ b/src/jinja2/constants.py
+@@ -23,7 +23,7 @@ viverra volutpat vulputate"""
+ LOREM_IPSUM_HTML_TAG = "p"
+ 
+ #: Separator used between paragraphs in plain text mode.
+-LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n"
++LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n\n"
+ 
+ #: Separator used between paragraphs in HTML mode.
+ LOREM_IPSUM_HTML_SEPARATOR = "\n"
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
