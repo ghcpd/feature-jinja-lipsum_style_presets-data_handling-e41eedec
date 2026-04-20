@@ -23,7 +23,7 @@ viverra volutpat vulputate"""
 LOREM_IPSUM_HTML_TAG = "p"
 
 #: Separator used between paragraphs in plain text mode.
-LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n"
+LOREM_IPSUM_PARAGRAPH_SEPARATOR = "\n\n"
 
 #: Separator used between paragraphs in HTML mode.
 LOREM_IPSUM_HTML_SEPARATOR = "\n"
